@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trạng thái hệ thống — Linux Lab</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #1f2937; }
+    h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+    p.sub { color: #4b5563; margin-top: 0; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #e5e7eb; }
+    th { background: #f3f4f6; }
+    footer { margin-top: 1.5rem; font-size: 0.85rem; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <h1>status.lab.local</h1>
+  <p class="sub">Virtual host thứ 2 — trang tĩnh do Nginx phục vụ trực tiếp, không đi qua ứng dụng.</p>
+  <table>
+    <tr><th>Thành phần</th><th>Địa chỉ</th><th>Ghi chú</th></tr>
+    <tr><td>Ứng dụng web</td><td>https://lab.local</td><td>Nginx → gunicorn 127.0.0.1:8000</td></tr>
+    <tr><td>Trang trạng thái</td><td>https://status.lab.local</td><td>Tệp tĩnh /var/www/status</td></tr>
+    <tr><td>HTTP</td><td>cổng 80</td><td>Chuyển hướng 301 sang HTTPS</td></tr>
+    <tr><td>TLS</td><td>cổng 443</td><td>Chứng chỉ tự ký (SAN: lab.local, status.lab.local)</td></tr>
+  </table>
+  <footer>Triển khai bởi scripts/deploy.sh (TV2). Trang này không chứa thông tin nhạy cảm.</footer>
+</body>
+</html>
