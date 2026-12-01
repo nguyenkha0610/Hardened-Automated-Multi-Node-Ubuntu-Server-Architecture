@@ -1,6 +1,6 @@
 # Đồ án cuối kỳ – Hệ điều hành Linux & Ứng dụng
 
-> Nhóm: `<TÊN NHÓM>` – Trình ảo hóa: `<VirtualBox/VMware>` – OS: `Ubuntu 22.04 LTS Server`
+> Nhóm: `6` – Trình ảo hóa: `<VirtualBox>` – OS: `Ubuntu 22.04 LTS Server`
 
 ## 1. Hướng đồ án đã chọn
 Hệ thống hợp nhất: **Nginx (reverse proxy, 2 vhost, HTTPS tự ký) → Flask/gunicorn (systemd) → PostgreSQL (localhost)**,
@@ -32,7 +32,6 @@ Mạng: `<Host-Only / Internal>` – dải `<192.168.56.0/24>`.
 | 3 | | | Ứng dụng, CSDL, systemd | `app/`, `configs/vm1/db`, `configs/vm1/systemd/webapp.service` |
 | 4 | | | Backup, restore, health-check, menu | `scripts/backup.sh`, `restore.sh`, `health-check.sh`, `menu.sh` |
 
-> Đề gốc yêu cầu nhóm 5 SV: nếu nhóm đủ 5 người, thêm dòng và chia lại (gợi ý: tách CSDL & sao lưu thành vai riêng).
 
 ## 4. Hằng số dùng chung (khóa cứng trên mọi VM)
 | Mục | Giá trị |
