@@ -34,6 +34,37 @@ load_env() {
 # Gửi cảnh báo qua mail hoặc msmtp (sửa/ thêm Telegram nếu muốn)
 send_alert() {
     local subject="$1" body="$2"
+
+    # TV4 Telegram alert
+    local TELEGRAM_BOT_TOKEN=""
+    local TELEGRAM_CHAT_ID=""
+
+    if [[ -r /etc/webapp/telegram.env ]]; then
+        # shellcheck disable=SC1091
+        if source /etc/webapp/telegram.env &&
+            [[ "$TELEGRAM_BOT_TOKEN" =~ ^[0-9]+:[A-Za-z0-9_-]+$ ]] &&
+            [[ "$TELEGRAM_CHAT_ID" =~ ^-?[0-9]+$ ]]; then
+
+            if printf 'url = "https://api.telegram.org/bot%s/sendMessage"\n' \
+                "$TELEGRAM_BOT_TOKEN" |
+                curl --fail --silent --show-error \
+                    --connect-timeout 5 \
+                    --max-time 15 \
+                    --config - \
+                    --data-urlencode "chat_id=$TELEGRAM_CHAT_ID" \
+                    --data-urlencode "text=${subject}"$'\n'"${body}" \
+                    >/dev/null; then
+
+                log INFO "Da gui canh bao Telegram: $subject"
+                return 0
+            fi
+
+            log WARN "Gui Telegram that bai, thu phuong thuc khac"
+        else
+            log WARN "Cau hinh Telegram khong hop le"
+        fi
+    fi
+
     if command -v mail >/dev/null 2>&1; then
         printf '%s\n' "$body" | mail -s "$subject" "$ALERT_TO"
     elif command -v msmtp >/dev/null 2>&1; then

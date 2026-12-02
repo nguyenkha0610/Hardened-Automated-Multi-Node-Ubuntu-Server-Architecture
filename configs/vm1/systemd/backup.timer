@@ -1,9 +1,11 @@
 [Unit]
-Description=Chạy backup lúc 02:00 hằng ngày
+Description=Daily Webapp Backup at 02:00
 
 [Timer]
 OnCalendar=*-*-* 02:00:00
 Persistent=true
+AccuracySec=1min
+Unit=backup.service
 
 [Install]
 WantedBy=timers.target
