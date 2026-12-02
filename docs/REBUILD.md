@@ -1,5 +1,5 @@
 # Tái tạo hệ thống (điền chi tiết khi hoàn thành)
-1. Cài Ubuntu 22.04 Server ×2, hostname `vm1-service`, `vm2-backup`, user `sysadmin`.
+1. Cài Ubuntu 22.04 Server ×2, hostname `vm1-app`, `vm2-backup`, user `sysadmin`.
 2. Gắn đĩa phụ, `mkfs.ext4`, thêm `fstab`, `mount -a`.
 3. SSH key trên VM1 → `ssh-copy-id -p 2222 sysadmin@vm2-backup`.
 4. Cài gói: `nginx postgresql python3-venv fail2ban auditd ufw lynis msmtp mailutils rsync`.
