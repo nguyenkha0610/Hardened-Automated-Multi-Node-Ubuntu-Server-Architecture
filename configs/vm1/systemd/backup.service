@@ -1,6 +1,14 @@
 [Unit]
-Description=Sao lưu webapp (CSDL + file) và rsync sang VM2
+Description=Automated Webapp Backup
+Wants=network-online.target
+After=network-online.target postgresql.service
+RequiresMountsFor=/mnt/backup
 
 [Service]
 Type=oneshot
+User=root
+Group=root
+UMask=0077
 ExecStart=/opt/linux-final-project/scripts/backup.sh
+StandardOutput=journal
+StandardError=journal
